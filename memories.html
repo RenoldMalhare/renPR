@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📸 Our Memories</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap)" rel="stylesheet"/>
+  <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css)"/>
+</head>
+<body class="memories-page">
+  <nav class="nav-bar">
+    <a href="home.html">🏠</a><a href="surprise.html">🎁</a><a href="memories.html">📸</a>
+    <a href="reasons.html">💖</a><a href="wishes.html">🌟</a><a href="timeline.html">📅</a>
+    <a href="letter.html">💌</a><a href="quiz.html">🧠</a><a href="celebration.html">🎊</a>
+  </nav>
+
+  <div class="page-header animate__animated animate__fadeInDown">
+    <h1>📸 Our Beautiful Memories</h1>
+    <p>Every photo tells a story of something wonderful 💖</p>
+  </div>
+
+  <div class="photo-grid" id="photoGrid">
+    <!-- REPLACE src="photos/photo1.jpg" with your actual photos -->
+    <div class="photo-card animate__animated animate__zoomIn">
+      <div class="photo-frame">
+        <img src="photos/photo1.jpg" alt="Memory 1" onerror="this.src='[via.placeholder.com](https://via.placeholder.com/300x300/ff9ecd/ffffff?text=📸+Photo+1)'"/>
+      </div>
+      <p class="photo-caption">Remember this day? 💕</p>
+    </div>
+    <div class="photo-card animate__animated animate__zoomIn animate__delay-1s">
+      <div class="photo-frame">
+        <img src="photos/photo2.jpg" alt="Memory 2" onerror="this.src='[via.placeholder.com](https://via.placeholder.com/300x300/ffb347/ffffff?text=📸+Photo+2)'"/>
+      </div>
+      <p class="photo-caption">Pure happiness ✨</p>
+    </div>
+    <div class="photo-card animate__animated animate__zoomIn animate__delay-2s">
+      <div class="photo-frame">
+        <img src="photos/photo3.jpg" alt="Memory 3" onerror="this.src='[via.placeholder.com](https://via.placeholder.com/300x300/87ceeb/ffffff?text=📸+Photo+3)'"/>
+      </div>
+      <p class="photo-caption">Good times 🎉</p>
+    </div>
+    <div class="photo-card animate__animated animate__zoomIn">
+      <div class="photo-frame">
+        <img src="photos/photo4.jpg" alt="Memory 4" onerror="this.src='[via.placeholder.com](https://via.placeholder.com/300x300/98fb98/ffffff?text=📸+Photo+4)'"/>
+      </div>
+      <p class="photo-caption">Always smiling 😊</p>
+    </div>
+    <div class="photo-card animate__animated animate__zoomIn animate__delay-1s">
+      <div class="photo-frame">
+        <img src="photos/photo5.jpg" alt="Memory 5" onerror="this.src='[via.placeholder.com](https://via.placeholder.com/300x300/dda0dd/ffffff?text=📸+Photo+5)'"/>
+      </div>
+      <p class="photo-caption">Unforgettable 🌸</p>
+    </div>
+    <div class="photo-card animate__animated animate__zoomIn animate__delay-2s">
+      <div class="photo-frame">
+        <img src="photos/photo6.jpg" alt="Memory 6" onerror="this.src='[via.placeholder.com](https://via.placeholder.com/300x300/f0e68c/333333?text=📸+Photo+6)'"/>
+      </div>
+      <p class="photo-caption">My favorite memory 💖</p>
+    </div>
+  </div>
+
+  <div class="next-btn-wrap">
+    <a href="reasons.html" class="play-btn">Next: Reasons You Are Amazing 💖</a>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>spawnEmojis(['📸','💕','🌸','✨','💖']);</script>
+</body>
+</html>

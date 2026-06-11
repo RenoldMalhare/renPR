@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎁 Surprise Questions</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap)" rel="stylesheet"/>
+  <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css)"/>
+</head>
+<body class="surprise-page">
+  <nav class="nav-bar">
+    <a href="home.html">🏠</a>
+    <a href="surprise.html">🎁</a>
+    <a href="memories.html">📸</a>
+    <a href="reasons.html">💖</a>
+    <a href="wishes.html">🌟</a>
+    <a href="timeline.html">📅</a>
+    <a href="letter.html">💌</a>
+    <a href="quiz.html">🧠</a>
+    <a href="celebration.html">🎊</a>
+  </nav>
+
+  <div class="surprise-container">
+    <div id="questionCard" class="question-card animate__animated animate__flipInX">
+      <div class="q-emoji" id="qEmoji">🤔</div>
+      <h2 class="q-text" id="qText">Loading...</h2>
+      <div class="yn-buttons">
+        <button class="yes-btn" onclick="answer('yes')">YES 😄</button>
+        <button class="no-btn" onclick="answer('no')">NO 😅</button>
+      </div>
+      <div class="q-counter"><span id="qNum">1</span> / 7</div>
+    </div>
+
+    <div id="responseMsg" class="response-msg hidden"></div>
+    <div id="finalMsg" class="final-surprise hidden">
+      <div class="celebrate-emoji">🎉🎂🎉</div>
+      <h2>You made it through all the questions!</h2>
+      <p>We always knew you were amazing 💖</p>
+      <a href="memories.html" class="play-btn">See Your Memories 📸</a>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    const questions = [
+      { emoji: "🎂", text: "Did you know today is literally the best day of the year?", yesReply: "Obviously! Because YOU were born 🎉", noReply: "Wrong! It absolutely is — because it's YOUR birthday! 🎂" },
+      { emoji: "💖", text: "Do you feel extra special today?", yesReply: "Good! Because you SHOULD — you're incredible! ✨", noReply: "Well, you SHOULD feel special — we made this whole website for you! 😄" },
+      { emoji: "🤩", text: "Do you think someone worked really hard on this website for you?", yesReply: "YES! Hours and hours of love went into this 💕", noReply: "Rude! Just kidding 😂 But yes, someone really did work hard for you!" },
+      { emoji: "🎈", text: "Are you smiling right now?", yesReply: "That smile is worth everything! Keep it going 😊", noReply: "Challenge accepted. Keep going — we'll make you smile 😄" },
+      { emoji: "🌸", text: "Do you know how loved you are?", yesReply: "Perfect! Never forget it 💖", noReply: "Let this website be a little reminder — SO MUCH 💕" },
+      { emoji: "🎁", text: "Ready to see something even more beautiful?", yesReply: "Let's GO! Your memories are waiting! 🎉", noReply: "Too bad — we're showing you anyway! 😄" },
+      { emoji: "✨", text: "Is this the best birthday surprise you've ever received?", yesReply: "We KNEW it! You deserve every bit of it 🎊", noReply: "Okay, that's fair — but wait till you see the rest! 😉" },
+    ];
+
+    let current = 0;
+
+    function loadQuestion() {
+      const q = questions[current];
+      document.getElementById('qEmoji').textContent = q.emoji;
+      document.getElementById('qText').textContent = q.text;
+      document.getElementById('qNum').textContent = current + 1;
+      const card = document.getElementById('questionCard');
+      card.classList.remove('animate__flipInX');
+      void card.offsetWidth;
+      card.classList.add('animate__flipInX');
+    }
+
+    function answer(type) {
+      const q = questions[current];
+      const msg = document.getElementById('responseMsg');
+      msg.textContent = type === 'yes' ? q.yesReply : q.noReply;
+      msg.classList.remove('hidden');
+      msg.classList.add('animate__animated','animate__bounceIn');
+
+      setTimeout(() => {
+        msg.classList.add('hidden');
+        current++;
+        if (current < questions.length) {
+          loadQuestion();
+        } else {
+          document.getElementById('questionCard').classList.add('hidden');
+          document.getElementById('finalMsg').classList.remove('hidden');
+          launchConfetti();
+        }
+      }, 3500);
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

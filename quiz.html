@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🧠 Fun Birthday Quiz</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap)" rel="stylesheet"/>
+  <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css)"/>
+</head>
+<body class="quiz-page">
+  <nav class="nav-bar">
+    <a href="home.html">🏠</a><a href="surprise.html">🎁</a><a href="memories.html">📸</a>
+    <a href="reasons.html">💖</a><a href="wishes.html">🌟</a><a href="timeline.html">📅</a>
+    <a href="letter.html">💌</a><a href="quiz.html">🧠</a><a href="celebration.html">🎊</a>
+  </nav>
+
+  <div class="page-header animate__animated animate__fadeInDown">
+    <h1>🧠 Birthday Trivia Quiz!</h1>
+    <p>Let's see how well you know yourself 😄</p>
+  </div>
+
+  <div class="quiz-container">
+    <div id="quizCard" class="quiz-card animate__animated animate__flipInX">
+      <div class="quiz-emoji" id="quizEmoji">🎉</div>
+      <h3 id="quizQ">Question here</h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback hidden" id="quizFeedback"></div>
+      <div class="q-counter"><span id="quizNum">1</span> / 5</div>
+    </div>
+    <div class="quiz-score hidden" id="quizScore">
+      <h2 id="scoreTitle">🎉 Quiz Complete!</h2>
+      <p id="scoreText"></p>
+      <a href="celebration.html" class="play-btn">Go to Celebration! 🎊</a>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    const quizData = [
+      { emoji:"🎂", q:"What makes a birthday great?", options:["Cake 🎂","Friends 🥳","Surprises 🎁","All of the above 🎉"], correct:3, feedback:"Obviously — all of the above! You're celebrating YOU! 🎉" },
+      { emoji:"⭐", q:"On a scale of 1–4, how amazing are you?", options:["Pretty great 😊","Very amazing 🌟","Super amazing ✨","Off the charts amazing 🚀"], correct:3, feedback:"OFF THE CHARTS! That's the only correct answer 🚀" },
+      { emoji:"🌈", q:"What colour best represents your vibe?", options:["Golden ✨","Rainbow 🌈","Pink 💖","All colours 🎨"], correct:3, feedback:"You contain multitudes — ALL the colours! 🎨" },
+      { emoji:"💖", q:"How many people love you?", options:["A few","A lot","So many","More than you know 💕"], correct:3, feedback:"More than you could ever count 💕 Never doubt that." },
+      { emoji:"🎊", q:"What's the best thing about today?", options:["The cake","The gifts","YOU were born today","The celebrations"], correct:2, feedback:"YOU were born today! That's the whole point — YOU are the celebration! 🎉" },
+    ];
+
+    let qIdx = 0, score = 0;
+
+    function loadQuiz() {
+      const d = quizData[qIdx];
+      document.getElementById('quizEmoji').textContent = d.emoji;
+      document.getElementById('quizQ').textContent = d.q;
+      document.getElementById('quizNum').textContent = qIdx + 1;
+      document.getElementById('quizFeedback').classList.add('hidden');
+      const opts = document.getElementById('quizOptions');
+      opts.innerHTML = '';
+      d.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(i, d.correct, d.feedback);
+        opts.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(chosen, correct, feedback) {
+      const btns = document.querySelectorAll('.quiz-opt-btn');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct-opt');
+        else if (i === chosen) b.classList.add('wrong-opt');
+      });
+      if (chosen === correct) score++;
+      const fb = document.getElementById('quizFeedback');
+      fb.textContent = feedback;
+      fb.classList.remove('hidden');
+
+      setTimeout(() => {
+        qIdx++;
+        if (qIdx < quizData.length) {
+          loadQuiz();
+        } else {
+          document.getElementById('quizCard').classList.add('hidden');
+          const sc = document.getElementById('quizScore');
+          sc.classList.remove('hidden');
+          document.getElementById('scoreText').textContent = `You got ${score}/5 right! ${score >= 4 ? "You know yourself so well! 🌟" : "Still amazing either way! 💖"}`;
+          launchConfetti();
+        }
+      }, 2500);
+    }
+
+    loadQuiz();
+  </script>
+</body>
+</html>

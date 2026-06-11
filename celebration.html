@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎊 CELEBRATE!</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap)" rel="stylesheet"/>
+  <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css)"/>
+</head>
+<body class="celebration-page">
+  <canvas id="confettiCanvas"></canvas>
+  <nav class="nav-bar">
+    <a href="home.html">🏠</a><a href="surprise.html">🎁</a><a href="memories.html">📸</a>
+    <a href="reasons.html">💖</a><a href="wishes.html">🌟</a><a href="timeline.html">📅</a>
+    <a href="letter.html">💌</a><a href="quiz.html">🧠</a><a href="celebration.html">🎊</a>
+  </nav>
+
+  <div class="celebration-container">
+    <div class="cel-cake animate__animated animate__bounceIn">🎂</div>
+    <h1 class="cel-title animate__animated animate__fadeInUp animate__delay-1s">
+      🎊 HAPPY BIRTHDAY! 🎊
+    </h1>
+    <p class="cel-subtitle animate__animated animate__fadeIn animate__delay-2s">
+      You made it through the whole surprise! 🎉<br/>
+      You are celebrated, loved, and so very special.
+    </p>
+
+    <div class="fireworks-row">🎆 🎇 🧨 🎆 🎇</div>
+
+    <div class="final-message animate__animated animate__pulse animate__infinite">
+      ✨ May this be your most magical year yet ✨
+    </div>
+
+    <div class="balloon-row big-balloons">
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+    </div>
+
+    <a href="home.html" class="play-btn cel-restart">🔁 Relive From The Start</a>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    launchConfetti();
+    spawnEmojis(['🎊','🎉','🎂','🎈','✨','💖','🌟','🎆']);
+    // Keep launching confetti on loop
+    setInterval(launchConfetti, 4000);
+  </script>
+</body>
+</html>
