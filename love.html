@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I LOVE YOU!</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap)" rel="stylesheet"/>
+  <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css)"/>
+</head>
+<body class="home-page">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="floating-emojis" id="floatingEmojis"></div>
+
+
+  <div class="home-container">
+    <div class="cake-wrapper animate__animated animate__bounceIn">
+      <div class="big-cake">🎂</div>
+      <div class="candle-flames">✨✨✨</div>
+    </div>
+
+    <h1 class="main-title animate__animated animate__fadeInUp animate__delay-1s">
+      I LOVE YOU Abhipsa! 🎉
+    </h1>
+    <h2 class="subtitle animate__animated animate__fadeInUp animate__delay-1s">
+      Today is YOUR day — and it's going to be magical! ✨
+    </h2>
+    <p class="home-msg animate__animated animate__fadeIn animate__delay-2s">
+      I put this together just for you.<br/>
+      Get ready for a journey full of love, laughs, and surprises 💝
+    </p>
+
+    <div class="btn-group animate__animated animate__fadeInUp animate__delay-2s">
+      <a href="surprise.html" class="play-btn bounce-btn">Start the Surprise 🎁</a>
+      <a href="memories.html" class="play-btn secondary-btn">See Memories 📸</a>
+    </div>
+
+    <div class="balloon-row">
+      <span class="balloon red-b">🎈</span>
+      <span class="balloon pink-b">🎈</span>
+      <span class="balloon blue-b">🎈</span>
+      <span class="balloon yellow-b">🎈</span>
+      <span class="balloon purple-b">🎈</span>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    launchConfetti();
+    spawnEmojis(['🎂','🎉','🎈','💖','✨','🌸','🎊','💕']);
+  </script>
+</body>
+</html>
